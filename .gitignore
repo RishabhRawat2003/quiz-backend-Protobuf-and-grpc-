@@ -1,0 +1,69 @@
+# dependencies
+/node_modules
+
+# logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# runtime data
+pids
+*.pid
+*.seed
+*.pid.lock
+
+# coverage
+/coverage
+
+# build output
+/dist
+/build
+
+# environment variables
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# cache
+.cache/
+.eslintcache
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDEs and editors
+.vscode/
+.idea/
+
+# temporary files
+/tmp
+/temp
+
+# uploads
+/uploads
+
+# package manager locks (optional - keep if team uses one manager)
+/package-lock.json
+/yarn.lock
+/pnpm-lock.yaml
+
+# misc
+*.pem
+
+# TypeScript
+*.tsbuildinfo
+
+# PM2
+.pm2/
+
+# nodemon
+nodemon.json
+
+# dotenv
+.envrc

@@ -1,0 +1,117 @@
+syntax = "proto3";
+
+package quiz;
+
+// ─── Messages ───────────────────────────────────────────────
+
+message JoinRequest {
+  string player_name = 1;
+  string room_code = 2;
+}
+
+message JoinResponse {
+  bool success = 1;
+  string player_id = 2;
+  string room_id = 3;
+  string message = 4;
+}
+
+message RoomRequest {
+  string room_id = 1;
+  string player_id = 2;
+}
+
+message CreateRoomRequest {
+  string host_name = 1;
+  string room_name = 2;
+}
+
+message CreateRoomResponse {
+  bool success = 1;
+  string room_id = 2;
+  string room_code = 3;
+  string host_id = 4;
+  string message = 5;
+}
+
+message StartGameRequest {
+  string room_id = 1;
+  string host_id = 2;
+}
+
+message StartGameResponse {
+  bool success = 1;
+  string message = 2;
+}
+
+message Question {
+  string question_id = 1;
+  string text = 2;
+  repeated string options = 3;
+  int32 question_number = 4;
+  int32 total_questions = 5;
+  int32 time_limit_seconds = 6;
+}
+
+message AnswerRequest {
+  string room_id = 1;
+  string player_id = 2;
+  string question_id = 3;
+  string answer = 4;
+}
+
+message AnswerResponse {
+  bool correct = 1;
+  string correct_answer = 2;
+  int32 points_earned = 3;
+  int32 total_score = 4;
+}
+
+message PlayerScore {
+  string player_id = 1;
+  string player_name = 2;
+  int32 score = 3;
+  int32 correct_answers = 4;
+  int32 rank = 5;
+}
+
+message Leaderboard {
+  repeated PlayerScore scores = 1;
+  bool game_over = 2;
+  string winner_name = 3;
+}
+
+message RoomEvent {
+  string event_type = 1;  // PLAYER_JOINED, PLAYER_LEFT, GAME_STARTED, GAME_OVER
+  string player_name = 2;
+  int32 player_count = 3;
+  string message = 4;
+}
+
+message GameStateRequest {
+  string room_id = 1;
+}
+
+message GameStateResponse {
+  string status = 1;  // WAITING, IN_PROGRESS, FINISHED
+  repeated PlayerScore players = 2;
+  string room_code = 3;
+  string room_name = 4;
+  int32 player_count = 5;
+}
+
+// ─── Service ────────────────────────────────────────────────
+
+service QuizService {
+  // Unary RPCs
+  rpc CreateRoom (CreateRoomRequest) returns (CreateRoomResponse);
+  rpc JoinRoom (JoinRequest) returns (JoinResponse);
+  rpc StartGame (StartGameRequest) returns (StartGameResponse);
+  rpc SubmitAnswer (AnswerRequest) returns (AnswerResponse);
+  rpc GetGameState (GameStateRequest) returns (GameStateResponse);
+
+  // Server Streaming RPCs
+  rpc StreamQuestions (RoomRequest) returns (stream Question);
+  rpc WatchLeaderboard (RoomRequest) returns (stream Leaderboard);
+  rpc WatchRoomEvents (RoomRequest) returns (stream RoomEvent);
+}
